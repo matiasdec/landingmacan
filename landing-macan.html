@@ -1,0 +1,1185 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Propuesta Digital · Estudio Macan</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300;1,400&family=Inter:wght@300;400;500&display=swap" rel="stylesheet">
+  <style>
+    *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+    :root {
+      --cream:  #F5F1EB;
+      --white:  #FAFAF8;
+      --black:  #141412;
+      --terra:  #6B3030;
+      --sand:   #B8A48C;
+      --gray:   #7A7672;
+      --rule:   #E0DAD2;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      background: var(--cream);
+      color: var(--black);
+      overflow-x: hidden;
+    }
+
+    /* ── NAV ─────────────────────────────────── */
+    #nav {
+      position: fixed;
+      inset: 0 0 auto;
+      z-index: 200;
+      padding: 28px 64px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      transition: padding .4s ease, background .4s ease, border-color .4s ease;
+      border-bottom: 1px solid transparent;
+    }
+
+    #nav.scrolled {
+      padding: 18px 64px;
+      background: rgba(245,241,235,.96);
+      backdrop-filter: blur(14px);
+      border-color: var(--rule);
+    }
+
+    .nav-logo img {
+      height: 34px;
+      filter: brightness(0) invert(1);
+      transition: filter .4s ease;
+    }
+
+    #nav.scrolled .nav-logo img { filter: none; }
+
+    .nav-tag {
+      font-size: 9px;
+      letter-spacing: .22em;
+      text-transform: uppercase;
+      color: rgba(255,255,255,.5);
+      transition: color .4s ease;
+    }
+
+    #nav.scrolled .nav-tag { color: var(--gray); }
+
+    /* ── HERO ────────────────────────────────── */
+    .hero {
+      position: relative;
+      height: 100vh;
+      min-height: 680px;
+      overflow: hidden;
+    }
+
+    .hero-bg {
+      position: absolute;
+      inset: 0;
+      will-change: transform;
+    }
+
+    .hero-bg video {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .hero-overlay {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(160deg,
+        rgba(14,12,10,.22) 0%,
+        rgba(14,12,10,.58) 65%,
+        rgba(14,12,10,.82) 100%);
+    }
+
+    .hero-body {
+      position: relative;
+      z-index: 2;
+      height: 100%;
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-end;
+      padding: 0 64px 88px;
+    }
+
+    .hero-pretag {
+      font-size: 9px;
+      letter-spacing: .28em;
+      text-transform: uppercase;
+      color: rgba(255,255,255,.4);
+      margin-bottom: 22px;
+    }
+
+    .hero-title {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(68px, 11vw, 148px);
+      font-weight: 300;
+      line-height: .92;
+      color: #fff;
+      letter-spacing: -.02em;
+      margin-bottom: 30px;
+    }
+
+    .hero-sub {
+      font-size: 13px;
+      font-weight: 300;
+      color: rgba(255,255,255,.65);
+      line-height: 1.8;
+      max-width: 440px;
+      letter-spacing: .01em;
+    }
+
+    .hero-scroll {
+      position: absolute;
+      right: 64px;
+      bottom: 44px;
+      z-index: 2;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .hero-scroll span {
+      font-size: 8px;
+      letter-spacing: .22em;
+      text-transform: uppercase;
+      color: rgba(255,255,255,.3);
+      writing-mode: vertical-rl;
+    }
+
+    .hero-line {
+      width: 1px;
+      height: 56px;
+      background: linear-gradient(to bottom, transparent, rgba(255,255,255,.35));
+      animation: pulseLine 2.3s ease-in-out infinite;
+    }
+
+    @keyframes pulseLine {
+      0%,100% { opacity: .4; transform: scaleY(1); }
+      50%      { opacity: 1;  transform: scaleY(.55); }
+    }
+
+    /* ── ATOMS ───────────────────────────────── */
+    .rule {
+      width: 36px;
+      height: 1px;
+      background: var(--terra);
+      margin-bottom: 14px;
+    }
+
+    .eyebrow {
+      font-size: 9px;
+      letter-spacing: .25em;
+      text-transform: uppercase;
+      color: var(--gray);
+      margin-bottom: 36px;
+    }
+
+    .eyebrow-lt { color: rgba(255,255,255,.35); }
+
+    /* ── DIAGNOSIS ───────────────────────────── */
+    .diagnosis {
+      background: var(--white);
+      padding: 130px 64px;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 100px;
+      align-items: center;
+    }
+
+    .diag-heading {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(34px, 3.8vw, 56px);
+      font-weight: 300;
+      line-height: 1.12;
+      letter-spacing: -.01em;
+      margin-bottom: 28px;
+    }
+
+    .diag-body {
+      font-size: 13px;
+      font-weight: 300;
+      line-height: 1.85;
+      color: var(--gray);
+    }
+
+    .diag-body p + p { margin-top: 18px; }
+
+    @keyframes breathe {
+      0%, 100% { transform: scale(1); }
+      50%       { transform: scale(1.018); }
+    }
+
+    @keyframes lineGrow {
+      from { width: 0; opacity: 0; }
+      to   { width: 52px; opacity: 1; }
+    }
+
+    .diag-logo-wrap {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 60px 20px;
+    }
+
+    .diag-logo-inner {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 36px;
+    }
+
+    .diag-logo-wrap img {
+      width: 260px;
+      max-width: 100%;
+      opacity: 0.82;
+      animation: breathe 7s ease-in-out infinite;
+    }
+
+    .diag-logo-line {
+      width: 0;
+      height: 1px;
+      background: var(--rule);
+      opacity: 0;
+      animation: lineGrow 1.6s ease-out 1s forwards;
+    }
+
+    /* ── VISION ──────────────────────────────── */
+    .vision {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      background: var(--black);
+    }
+
+    .vision-img {
+      background: #1c1814;
+      min-height: 580px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .vision-img img {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .vision-content {
+      padding: 100px 80px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+    }
+
+    .vision-heading {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(30px, 3.2vw, 48px);
+      font-weight: 300;
+      color: #fff;
+      line-height: 1.18;
+      margin-bottom: 44px;
+    }
+
+    .vision-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .vision-list li {
+      font-size: 12.5px;
+      font-weight: 300;
+      color: rgba(255,255,255,.55);
+      line-height: 1.65;
+      padding: 18px 0;
+      border-bottom: 1px solid rgba(255,255,255,.07);
+      display: flex;
+      align-items: flex-start;
+      gap: 16px;
+    }
+
+    .vision-list li::before {
+      content: '';
+      flex-shrink: 0;
+      width: 18px;
+      height: 1px;
+      background: var(--terra);
+      margin-top: 9px;
+    }
+
+    /* ── VISION IA BLOCK ────────────────────── */
+    .vision-ia {
+      margin-top: 44px;
+      padding-top: 32px;
+      border-top: 1px solid rgba(255,255,255,.1);
+    }
+
+    .vision-ia-title {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 13px;
+      font-weight: 400;
+      letter-spacing: .18em;
+      text-transform: uppercase;
+      color: rgba(255,255,255,.38);
+      margin-bottom: 14px;
+    }
+
+    .vision-ia-body {
+      font-size: 12.5px;
+      font-weight: 300;
+      line-height: 1.78;
+      color: rgba(255,255,255,.42);
+      margin-bottom: 16px;
+    }
+
+    .vision-ia-close {
+      font-size: 12px;
+      font-weight: 300;
+      font-style: italic;
+      color: rgba(255,255,255,.55);
+      letter-spacing: .02em;
+    }
+
+    /* ── PROCESS ─────────────────────────────── */
+    .process {
+      padding: 130px 64px;
+      background: var(--cream);
+    }
+
+    .process-intro {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 80px;
+      margin-bottom: 64px;
+      align-items: end;
+    }
+
+    .process-heading {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(32px, 3.5vw, 52px);
+      font-weight: 300;
+      line-height: 1.12;
+    }
+
+    .process-note {
+      font-size: 13px;
+      font-weight: 300;
+      color: var(--gray);
+      line-height: 1.8;
+    }
+
+    .steps {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1px;
+      background: var(--rule);
+    }
+
+    .step {
+      background: var(--cream);
+      padding: 44px 36px;
+      transition: background .3s ease;
+    }
+
+    .step:hover { background: var(--white); }
+
+    .step-num {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 52px;
+      font-weight: 300;
+      color: var(--rule);
+      line-height: 1;
+      margin-bottom: 14px;
+    }
+
+    .step-title {
+      font-size: 10px;
+      letter-spacing: .2em;
+      text-transform: uppercase;
+      font-weight: 500;
+      color: var(--terra);
+      margin-bottom: 12px;
+    }
+
+    .step-desc {
+      font-size: 12.5px;
+      font-weight: 300;
+      color: var(--gray);
+      line-height: 1.7;
+    }
+
+    /* ── ACCORDION ───────────────────────────── */
+    .acc-wrap {
+      background: var(--white);
+      padding: 100px 64px;
+    }
+
+    .acc-intro {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 80px;
+      margin-bottom: 56px;
+      align-items: end;
+    }
+
+    .acc-heading {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(30px, 3.2vw, 46px);
+      font-weight: 300;
+      line-height: 1.15;
+    }
+
+    .acc-note {
+      font-size: 13px;
+      font-weight: 300;
+      color: var(--gray);
+      line-height: 1.8;
+    }
+
+    .acc-item { border-top: 1px solid var(--rule); }
+    .acc-item:last-child { border-bottom: 1px solid var(--rule); }
+
+    .acc-trigger {
+      width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 26px 0;
+      background: none;
+      border: none;
+      cursor: pointer;
+      font-family: inherit;
+      text-align: left;
+    }
+
+    .acc-left {
+      display: flex;
+      align-items: center;
+      gap: 22px;
+    }
+
+    .acc-num {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 17px;
+      font-weight: 300;
+      color: var(--terra);
+      min-width: 24px;
+    }
+
+    .acc-label {
+      font-size: 11px;
+      font-weight: 400;
+      letter-spacing: .14em;
+      text-transform: uppercase;
+      color: var(--black);
+    }
+
+    .acc-icon {
+      width: 20px;
+      height: 20px;
+      position: relative;
+      flex-shrink: 0;
+    }
+
+    .acc-icon::before, .acc-icon::after {
+      content: '';
+      position: absolute;
+      background: var(--black);
+      transition: transform .35s ease, opacity .35s ease;
+    }
+
+    .acc-icon::before { width: 10px; height: 1px; top: 50%; left: 50%; transform: translate(-50%,-50%); }
+    .acc-icon::after  { width: 1px; height: 10px; top: 50%; left: 50%; transform: translate(-50%,-50%); }
+
+    .acc-item.open .acc-icon::after {
+      transform: translate(-50%,-50%) rotate(90deg);
+      opacity: 0;
+    }
+
+    .acc-body {
+      max-height: 0;
+      overflow: hidden;
+      transition: max-height .5s cubic-bezier(.16,1,.3,1);
+    }
+
+    .acc-inner { padding: 0 0 30px 46px; }
+
+    .acc-inner ul { list-style: none; display: flex; flex-direction: column; gap: 10px; }
+
+    .acc-inner li {
+      font-size: 12.5px;
+      font-weight: 300;
+      color: var(--gray);
+      line-height: 1.65;
+      padding-left: 18px;
+      position: relative;
+    }
+
+    .acc-inner li::before {
+      content: '';
+      position: absolute;
+      left: 0;
+      top: 9px;
+      width: 7px;
+      height: 1px;
+      background: var(--terra);
+    }
+
+    /* ── DELIVERABLES ────────────────────────── */
+    .deliverables {
+      padding: 130px 64px;
+      background: var(--cream);
+    }
+
+    .deliv-header {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 80px;
+      margin-bottom: 72px;
+      align-items: end;
+    }
+
+    .deliv-heading {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(32px, 3.8vw, 54px);
+      font-weight: 300;
+      line-height: 1.1;
+    }
+
+    .deliv-note {
+      font-size: 13px;
+      font-weight: 300;
+      color: var(--gray);
+      line-height: 1.8;
+    }
+
+    .deliv-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 1px;
+      background: var(--rule);
+    }
+
+    .deliv-item {
+      background: var(--cream);
+      padding: 52px 44px;
+      transition: background .3s ease;
+    }
+
+    .deliv-item:hover { background: var(--white); }
+
+    .deliv-bar {
+      width: 28px;
+      height: 1px;
+      background: var(--terra);
+      margin-bottom: 24px;
+    }
+
+    .deliv-title {
+      font-size: 10px;
+      letter-spacing: .2em;
+      text-transform: uppercase;
+      font-weight: 500;
+      margin-bottom: 12px;
+      color: var(--black);
+    }
+
+    .deliv-desc {
+      font-size: 12.5px;
+      font-weight: 300;
+      color: var(--gray);
+      line-height: 1.75;
+    }
+
+    /* ── INVESTMENT ──────────────────────────── */
+    .investment {
+      background: var(--white);
+      padding: 130px 64px;
+    }
+
+    .invest-head {
+      text-align: center;
+      margin-bottom: 80px;
+    }
+
+    .invest-title {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(38px, 5vw, 68px);
+      font-weight: 300;
+      line-height: 1.08;
+      margin-bottom: 16px;
+    }
+
+    .invest-sub {
+      font-size: 13px;
+      font-weight: 300;
+      color: var(--gray);
+      line-height: 1.75;
+      max-width: 480px;
+      margin: 0 auto;
+    }
+
+    .invest-payments {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1px;
+      max-width: 880px;
+      margin: 0 auto;
+      background: var(--rule);
+    }
+
+    .invest-pay-item {
+      background: var(--cream);
+      padding: 52px 44px;
+    }
+
+    .invest-pay-label {
+      font-size: 9px;
+      letter-spacing: .22em;
+      text-transform: uppercase;
+      color: var(--gray);
+      margin-bottom: 20px;
+    }
+
+    .invest-pay-amount {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(30px, 3.2vw, 48px);
+      font-weight: 300;
+      line-height: 1;
+    }
+
+    .invest-total {
+      background: var(--terra);
+      max-width: 880px;
+      margin: 1px auto 0;
+      padding: 36px 44px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .invest-total-label {
+      font-size: 9px;
+      letter-spacing: .22em;
+      text-transform: uppercase;
+      color: rgba(255,255,255,.6);
+    }
+
+    .invest-total-amount {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(28px, 3vw, 44px);
+      font-weight: 300;
+      color: #fff;
+    }
+
+    .invest-note {
+      text-align: center;
+      max-width: 560px;
+      margin: 52px auto 0;
+      font-size: 13px;
+      font-weight: 300;
+      color: var(--gray);
+      line-height: 1.8;
+    }
+
+    /* ── CLOSING ─────────────────────────────── */
+    .closing {
+      position: relative;
+      min-height: 85vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+    }
+
+    .closing-bg {
+      position: absolute;
+      inset: 0;
+      background: #0e0c0a;
+    }
+
+    .closing-overlay {
+      position: absolute;
+      inset: 0;
+      background: rgba(14,12,10,.72);
+    }
+
+    .closing-body {
+      position: relative;
+      z-index: 2;
+      text-align: center;
+      padding: 80px 64px;
+      max-width: 700px;
+    }
+
+    .closing-tag {
+      font-size: 9px;
+      letter-spacing: .28em;
+      text-transform: uppercase;
+      color: rgba(255,255,255,.32);
+      margin-bottom: 32px;
+    }
+
+    .closing-heading {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(42px, 7vw, 90px);
+      font-weight: 300;
+      line-height: 1.04;
+      color: #fff;
+      margin-bottom: 28px;
+    }
+
+    .closing-text {
+      font-size: 13px;
+      font-weight: 300;
+      color: rgba(255,255,255,.55);
+      line-height: 1.8;
+      margin-bottom: 52px;
+      max-width: 420px;
+      margin-left: auto;
+      margin-right: auto;
+    }
+
+    .btn {
+      display: inline-block;
+      text-decoration: none;
+      font-size: 10px;
+      letter-spacing: .22em;
+      text-transform: uppercase;
+      font-weight: 400;
+      padding: 18px 52px;
+      transition: all .3s ease;
+      cursor: pointer;
+      border: none;
+    }
+
+    .btn-light {
+      background: #fff;
+      color: var(--black);
+      border: 1px solid #fff;
+    }
+
+    .btn-light:hover {
+      background: var(--terra);
+      border-color: var(--terra);
+      color: #fff;
+    }
+
+    /* ── FOOTER ──────────────────────────────── */
+    footer {
+      background: var(--black);
+      border-top: 1px solid rgba(255,255,255,.05);
+      padding: 36px 64px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .footer-logo img { height: 26px; opacity: .22; }
+
+    .footer-note {
+      font-size: 10px;
+      letter-spacing: .12em;
+      color: rgba(255,255,255,.18);
+    }
+
+    /* ── FADE ────────────────────────────────── */
+    .fade {
+      opacity: 0;
+      transform: translateY(28px);
+      transition: opacity .9s ease, transform .9s ease;
+    }
+
+    .fade.d1 { transition-delay: .12s; }
+    .fade.d2 { transition-delay: .24s; }
+    .fade.d3 { transition-delay: .36s; }
+    .fade.d4 { transition-delay: .48s; }
+
+    .fade.in { opacity: 1; transform: translateY(0); }
+
+    /* ── RESPONSIVE ──────────────────────────── */
+    @media (max-width: 900px) {
+      #nav, #nav.scrolled { padding: 18px 28px; }
+
+      .hero-body   { padding: 0 28px 64px; }
+      .hero-scroll { right: 28px; }
+
+      .diagnosis { grid-template-columns: 1fr; gap: 48px; padding: 80px 28px; }
+      .diag-logo-wrap { padding: 20px 0; }
+
+      .vision { grid-template-columns: 1fr; }
+      .vision-img { min-height: 320px; }
+      .vision-content { padding: 64px 28px; }
+
+      .process { padding: 80px 28px; }
+      .process-intro { grid-template-columns: 1fr; gap: 20px; }
+      .steps { grid-template-columns: 1fr 1fr; }
+
+      .acc-wrap  { padding: 80px 28px; }
+      .acc-intro { grid-template-columns: 1fr; gap: 20px; }
+
+      .deliverables  { padding: 80px 28px; }
+      .deliv-header  { grid-template-columns: 1fr; gap: 20px; }
+      .deliv-grid    { grid-template-columns: 1fr; }
+
+      .investment    { padding: 80px 28px; }
+      .invest-payments { grid-template-columns: 1fr; }
+      .invest-total  { flex-direction: column; gap: 12px; text-align: center; }
+
+      .closing-body { padding: 80px 28px; }
+
+      footer { padding: 28px; flex-direction: column; gap: 14px; text-align: center; }
+    }
+
+    @media (max-width: 560px) {
+      .steps { grid-template-columns: 1fr; }
+      .deliv-grid { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav id="nav">
+  <div class="nav-logo"><img src="nueva%20imagen/logo.png" alt="Estudio Macan"></div>
+  <span class="nav-tag">Propuesta privada · Confidencial</span>
+</nav>
+
+<!-- HERO -->
+<div class="hero">
+  <div class="hero-bg" id="heroBg">
+    <video autoplay muted loop playsinline>
+      <source src="media/video hero.mp4" type="video/mp4">
+    </video>
+  </div>
+  <div class="hero-overlay"></div>
+  <div class="hero-body">
+    <p class="hero-pretag">Posicionamiento digital · Estudio Macan · Propuesta exclusiva</p>
+    <h1 class="hero-title">ESTUDIO<br>MACAN</h1>
+    <p class="hero-sub">Una propuesta construida específicamente para Camila y Carolina. El nivel de presencia digital que su estudio merece — y que todavía no tiene.</p>
+  </div>
+  <div class="hero-scroll">
+    <div class="hero-line"></div>
+    <span>Explorar</span>
+  </div>
+</div>
+
+<!-- DIAGNOSIS -->
+<section class="diagnosis">
+  <div>
+    <div class="rule fade"></div>
+    <p class="eyebrow fade">01 — El diagnóstico</p>
+    <h2 class="diag-heading fade">Tienen el nivel.<br>Falta la presencia<br>que lo demuestre.</h2>
+    <div class="diag-body fade d1">
+      <p>Macan ya tiene mirada, criterio y potencial. Lo que necesita ahora es construir una presencia digital clara, estética y profesional que muestre lo que hace, ordene su comunicación y abra nuevas oportunidades.</p>
+    </div>
+  </div>
+  <div class="diag-logo-wrap fade d2">
+    <div class="diag-logo-inner">
+      <img src="nueva%20imagen/imagenmacan.png.png" alt="Estudio Macan">
+      <div class="diag-logo-line"></div>
+    </div>
+  </div>
+</section>
+
+<!-- VISION -->
+<div class="vision">
+  <div class="vision-img"><img src="nueva%20imagen/nuevaimagenrender.png.png" alt="Render arquitectura Macan"></div>
+  <div class="vision-content">
+    <div class="rule fade" style="background:rgba(255,255,255,.18)"></div>
+    <p class="eyebrow eyebrow-lt fade">02 — Lo que vamos a construir</p>
+    <h2 class="vision-heading fade d1">Una base digital sólida desde donde crecer.</h2>
+    <ul class="vision-list">
+      <li class="fade d1">Una web portfolio completa para presentar el estudio, sus servicios, proyectos y contacto.</li>
+      <li class="fade d2">Un Instagram optimizado y coherente con la estética del estudio.</li>
+      <li class="fade d2">Una forma clara de explicar qué servicios ofrece Macan.</li>
+      <li class="fade d3">Proyectos convertidos en portfolio, con imágenes, textos y criterio visual.</li>
+      <li class="fade d3">Contenido mensual para sostener presencia y movimiento.</li>
+      <li class="fade d4">Un canal de consultas ordenado para que las oportunidades no queden dispersas.</li>
+    </ul>
+    <div class="vision-ia fade d4">
+      <p class="vision-ia-title">Piezas generativas con IA</p>
+      <p class="vision-ia-body">También vamos a integrar herramientas de inteligencia artificial para crear recursos visuales diferenciales para Macan: renders conceptuales, climas estéticos, referencias, composiciones para reels, fondos, transiciones y piezas gráficas que ayuden a que la marca se vea más actual, editorial y distintiva.</p>
+      <p class="vision-ia-close">La IA no reemplaza la mirada del estudio. La amplifica.</p>
+    </div>
+  </div>
+</div>
+
+<!-- PROCESS -->
+<section class="process">
+  <div class="process-intro">
+    <div>
+      <div class="rule fade"></div>
+      <p class="eyebrow fade">03 — Metodología</p>
+      <h2 class="process-heading fade">Tres momentos<br>de trabajo.</h2>
+    </div>
+    <p class="process-note fade d1">Cada etapa tiene un foco claro: primero construir la base, después producir presencia, y siempre revisar y ajustar.</p>
+  </div>
+  <div class="steps">
+    <div class="step fade">
+      <div class="step-num">01</div>
+      <div class="step-title">Construir la base</div>
+      <p class="step-desc">Web portfolio, Instagram, servicios, proyectos, mensajes, canal de consultas y sistema mensual.</p>
+    </div>
+    <div class="step fade d1">
+      <div class="step-num">02</div>
+      <div class="step-title">Producir presencia</div>
+      <p class="step-desc">Filmaciones, reels, piezas gráficas, stories, clips, copys y publicaciones.</p>
+    </div>
+    <div class="step fade d2">
+      <div class="step-num">03</div>
+      <div class="step-title">Medir y ajustar</div>
+      <p class="step-desc">Revisión básica de métricas, ajustes de contenido, mensajes y próximos pasos.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ACCORDION -->
+<div class="acc-wrap">
+  <div class="acc-intro">
+    <div>
+      <div class="rule fade"></div>
+      <p class="eyebrow fade">Trabajo mensual</p>
+      <h2 class="acc-heading fade">¿Qué incluye<br>la gestión mensual?</h2>
+    </div>
+    <p class="acc-note fade d1">Un circuito de planificación, producción y revisión que se repite cada mes con foco en lo que realmente mueve la presencia del estudio.</p>
+  </div>
+
+  <div class="acc-item fade">
+    <button class="acc-trigger" onclick="toggleAcc(this)">
+      <div class="acc-left"><span class="acc-num">01</span><span class="acc-label">Planificación mensual</span></div>
+      <div class="acc-icon"></div>
+    </button>
+    <div class="acc-body"><div class="acc-inner"><ul>
+      <li>Plan mensual de contenidos.</li>
+      <li>Ideas para reels, stories y publicaciones.</li>
+      <li>Guiones o disparadores para videos.</li>
+      <li>Copys para publicaciones.</li>
+    </ul></div></div>
+  </div>
+
+  <div class="acc-item fade d1">
+    <button class="acc-trigger" onclick="toggleAcc(this)">
+      <div class="acc-left"><span class="acc-num">02</span><span class="acc-label">Producción audiovisual</span></div>
+      <div class="acc-icon"></div>
+    </button>
+    <div class="acc-body"><div class="acc-inner"><ul>
+      <li>2 jornadas de filmación por mes.</li>
+      <li>Filmación de proyectos, detalles, procesos y arquitectas.</li>
+      <li>Material para reels, stories, web, pauta o seguimiento comercial.</li>
+    </ul></div></div>
+  </div>
+
+  <div class="acc-item fade d1">
+    <button class="acc-trigger" onclick="toggleAcc(this)">
+      <div class="acc-left"><span class="acc-num">03</span><span class="acc-label">Edición y piezas</span></div>
+      <div class="acc-icon"></div>
+    </button>
+    <div class="acc-body"><div class="acc-inner"><ul>
+      <li>6 a 8 reels o videos cortos.</li>
+      <li>6 a 10 piezas gráficas o fotográficas para feed.</li>
+      <li>12 a 20 stories o secuencias.</li>
+      <li>4 a 6 clips reutilizables para pauta o contenido futuro.</li>
+    </ul></div></div>
+  </div>
+
+  <div class="acc-item fade d2">
+    <button class="acc-trigger" onclick="toggleAcc(this)">
+      <div class="acc-left"><span class="acc-num">04</span><span class="acc-label">Gestión del contenido</span></div>
+      <div class="acc-icon"></div>
+    </button>
+    <div class="acc-body"><div class="acc-inner"><ul>
+      <li>Organización o programación del contenido acordado.</li>
+      <li>Revisión de interacción general.</li>
+      <li>Ajustes de mensajes y contenidos.</li>
+    </ul></div></div>
+  </div>
+
+  <div class="acc-item fade d2">
+    <button class="acc-trigger" onclick="toggleAcc(this)">
+      <div class="acc-left"><span class="acc-num">05</span><span class="acc-label">Pauta y métricas</span></div>
+      <div class="acc-icon"></div>
+    </button>
+    <div class="acc-body"><div class="acc-inner"><ul>
+      <li>Base simple para pauta digital.</li>
+      <li>Revisión básica de métricas.</li>
+      <li>Selección de piezas para anuncios.</li>
+      <li>Ajustes iniciales según resultados.</li>
+    </ul></div></div>
+  </div>
+
+  <div class="acc-item fade d3">
+    <button class="acc-trigger" onclick="toggleAcc(this)">
+      <div class="acc-left"><span class="acc-num">06</span><span class="acc-label">Acompañamiento</span></div>
+      <div class="acc-icon"></div>
+    </button>
+    <div class="acc-body"><div class="acc-inner"><ul>
+      <li>2 reuniones mensuales.</li>
+      <li>Coordinación por WhatsApp.</li>
+      <li>Revisión de próximos contenidos.</li>
+      <li>Ajustes estratégicos del mes.</li>
+    </ul></div></div>
+  </div>
+</div>
+
+<!-- DELIVERABLES -->
+<section class="deliverables">
+  <div class="deliv-header">
+    <div>
+      <div class="rule fade"></div>
+      <p class="eyebrow fade">04 — Entregables</p>
+      <h2 class="deliv-heading fade">Lo que dejamos<br>armado en la<br>etapa inicial.</h2>
+    </div>
+    <p class="deliv-note fade d1">El primer mes tiene más carga de trabajo porque Macan todavía no tiene una base digital construida. En esta etapa dejamos lista la estructura desde donde después se puede producir, publicar y crecer.</p>
+  </div>
+  <div class="deliv-grid">
+    <div class="deliv-item fade">
+      <div class="deliv-bar"></div>
+      <div class="deliv-title">Web portfolio completa</div>
+      <p class="deliv-desc">Página web lista para presentar quiénes son, qué hacen, servicios, proyectos y contacto.</p>
+    </div>
+    <div class="deliv-item fade d1">
+      <div class="deliv-bar"></div>
+      <div class="deliv-title">Instagram optimizado</div>
+      <p class="deliv-desc">Bio, nombre, link, destacados, portadas y criterios básicos para que el perfil se vea profesional.</p>
+    </div>
+    <div class="deliv-item fade d2">
+      <div class="deliv-bar"></div>
+      <div class="deliv-title">Servicios claros y bien explicados</div>
+      <p class="deliv-desc">Una forma simple y atractiva de explicar qué ofrece Macan y cómo puede trabajar con un cliente.</p>
+    </div>
+    <div class="deliv-item fade">
+      <div class="deliv-bar"></div>
+      <div class="deliv-title">Proyectos convertidos en portfolio</div>
+      <p class="deliv-desc">Trabajos organizados con nombre, imágenes, relato breve y criterio visual para web e Instagram.</p>
+    </div>
+    <div class="deliv-item fade d1">
+      <div class="deliv-bar"></div>
+      <div class="deliv-title">Línea visual inicial</div>
+      <p class="deliv-desc">Criterios de colores, tipografías, estilo de placas, stories, reels y fotografías.</p>
+    </div>
+    <div class="deliv-item fade d2">
+      <div class="deliv-bar"></div>
+      <div class="deliv-title">Mensaje central de Macan</div>
+      <p class="deliv-desc">Una forma clara de decir quiénes son, qué hacen y qué valor ofrecen.</p>
+    </div>
+    <div class="deliv-item fade">
+      <div class="deliv-bar"></div>
+      <div class="deliv-title">Canal de consultas ordenado</div>
+      <p class="deliv-desc">Definición de WhatsApp, formulario o ambos para recibir consultas de forma clara.</p>
+    </div>
+    <div class="deliv-item fade d1">
+      <div class="deliv-bar"></div>
+      <div class="deliv-title">Mensajes comerciales base</div>
+      <p class="deliv-desc">Textos iniciales para responder consultas, pedir información y llevar al potencial cliente al siguiente paso.</p>
+    </div>
+    <div class="deliv-item fade d2">
+      <div class="deliv-bar"></div>
+      <div class="deliv-title">Base simple para pauta digital</div>
+      <p class="deliv-desc">Preparación inicial para poder activar anuncios en Meta Ads cuando decidan invertir.</p>
+    </div>
+    <div class="deliv-item fade">
+      <div class="deliv-bar"></div>
+      <div class="deliv-title">Sistema mensual de trabajo</div>
+      <p class="deliv-desc">Circuito de planificación, producción, aprobación, publicación y revisión.</p>
+    </div>
+  </div>
+</section>
+
+<!-- INVESTMENT -->
+<section class="investment">
+  <div class="invest-head fade">
+    <div class="rule" style="margin: 0 auto 14px;"></div>
+    <p class="eyebrow">05 — Inversión</p>
+    <h2 class="invest-title">Inversión<br>primera etapa</h2>
+    <p class="invest-sub">La primera etapa contempla 3 meses de trabajo. El primer pago es mayor porque durante el primer mes no solo producimos contenido: construimos la base digital desde cero.</p>
+  </div>
+  <div class="invest-payments">
+    <div class="invest-pay-item fade">
+      <div class="invest-pay-label">Para iniciar el proyecto</div>
+      <div class="invest-pay-amount">USD 1.000</div>
+    </div>
+    <div class="invest-pay-item fade d1">
+      <div class="invest-pay-label">Al comenzar el segundo mes</div>
+      <div class="invest-pay-amount">USD 600</div>
+    </div>
+    <div class="invest-pay-item fade d2">
+      <div class="invest-pay-label">Al comenzar el tercer mes</div>
+      <div class="invest-pay-amount">USD 600</div>
+    </div>
+  </div>
+  <div class="invest-total fade">
+    <div class="invest-total-label">Total primera etapa</div>
+    <div class="invest-total-amount">USD 2.200</div>
+  </div>
+  <p class="invest-note fade">Luego de esta primera etapa, se puede continuar con acompañamiento mensual según las necesidades reales del estudio.</p>
+</section>
+
+<!-- CLOSING -->
+<div class="closing">
+  <div class="closing-bg"></div>
+  <div class="closing-overlay"></div>
+  <div class="closing-body">
+    <p class="closing-tag fade">El siguiente paso</p>
+    <h2 class="closing-heading fade d1">La arquitectura<br>de Macan<br>ya existe.</h2>
+    <p class="closing-text fade d2">Lo que vamos a construir ahora es la forma en que el mundo la descubre.<br><br>Una propuesta privada para ordenar, diseñar y sostener la presencia digital inicial del estudio.</p>
+    <a href="mailto:" class="btn btn-light fade d3">Construir presencia digital</a>
+  </div>
+</div>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-logo"><img src="nueva%20imagen/logo.png" alt="Estudio Macan"></div>
+  <span class="footer-note">Propuesta privada y confidencial · 2025</span>
+</footer>
+
+<script>
+  // Navbar
+  const nav = document.getElementById('nav');
+  window.addEventListener('scroll', () => {
+    nav.classList.toggle('scrolled', window.scrollY > 60);
+  }, { passive: true });
+
+  // Parallax hero
+  const heroBg = document.getElementById('heroBg');
+  window.addEventListener('scroll', () => {
+    if (window.scrollY < window.innerHeight) {
+      heroBg.style.transform = `translateY(${window.scrollY * 0.28}px)`;
+    }
+  }, { passive: true });
+
+  // Fade in on scroll
+  const fadeEls = document.querySelectorAll('.fade');
+  const io = new IntersectionObserver((entries) => {
+    entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('in'); });
+  }, { threshold: 0.12 });
+  fadeEls.forEach(el => io.observe(el));
+
+  // Accordion
+  function toggleAcc(btn) {
+    const item = btn.closest('.acc-item');
+    const body = item.querySelector('.acc-body');
+    const wasOpen = item.classList.contains('open');
+
+    document.querySelectorAll('.acc-item.open').forEach(i => {
+      i.classList.remove('open');
+      i.querySelector('.acc-body').style.maxHeight = '0';
+    });
+
+    if (!wasOpen) {
+      item.classList.add('open');
+      body.style.maxHeight = body.scrollHeight + 'px';
+    }
+  }
+</script>
+</body>
+</html>
