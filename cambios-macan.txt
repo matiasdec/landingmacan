@@ -1,0 +1,216 @@
+Vamos a corregir la estructura y el contenido de landing-macan.html.
+
+No rehagas toda la landing.
+Mantené el hero con video tal como está.
+Mantené la estética premium, editorial y arquitectónica.
+No agregues imágenes nuevas.
+
+CAMBIO 1 — Sección apenas baja del hero
+
+En la primera sección después del hero, quiero que la composición sea:
+
+Izquierda:
+- título grande
+- texto del diagnóstico
+
+Derecha:
+- poner el logo de Macan como elemento visual protagonista, sobrio y elegante.
+- Sacar la frase/quote actual del lado derecho.
+
+El logo debe verse premium, no gigante exagerado, con aire y buena composición.
+
+CAMBIO 2 — Ajustar el mensaje de diagnóstico
+
+No digas que vamos a hacer diagnóstico, porque el diagnóstico ya fue hecho.
+
+Usar esta idea:
+“Macan ya tiene mirada, criterio y potencial. Lo que necesita ahora es construir una presencia digital clara, estética y profesional que muestre lo que hace, ordene su comunicación y abra nuevas oportunidades.”
+
+CAMBIO 3 — Reemplazar sección “Lo que construiríamos”
+
+Sacar todo lo que diga:
+- LinkedIn
+- SEO
+- búsquedas de alta intención
+- captura de clientes premium
+- gestión mensual con resultados medibles
+
+Reemplazar por algo simple:
+
+Título:
+Lo que vamos a construir
+
+Items:
+- Una web portfolio completa para presentar el estudio, sus servicios, proyectos y contacto.
+- Un Instagram optimizado y coherente con la estética del estudio.
+- Una forma clara de explicar qué servicios ofrece Macan.
+- Proyectos convertidos en portfolio, con imágenes, textos y criterio visual.
+- Contenido mensual para sostener presencia y movimiento.
+- Un canal de consultas ordenado para que las oportunidades no queden dispersas.
+
+CAMBIO 4 — Proceso
+
+Cambiar “Cuatro etapas” por:
+
+Tres momentos de trabajo
+
+1. Construir la base
+Web portfolio, Instagram, servicios, proyectos, mensajes, canal de consultas y sistema mensual.
+
+2. Producir presencia
+Filmaciones, reels, piezas gráficas, stories, clips, copys y publicaciones.
+
+3. Medir y ajustar
+Revisión básica de métricas, ajustes de contenido, mensajes y próximos pasos.
+
+No poner diagnóstico como etapa.
+No poner lanzamiento como promesa grande.
+No poner SEO.
+
+CAMBIO 5 — Trabajo mensual
+
+Reemplazar el acordeón actual por estos bloques:
+
+1. Planificación mensual
+- Plan mensual de contenidos.
+- Ideas para reels, stories y publicaciones.
+- Guiones o disparadores para videos.
+- Copys para publicaciones.
+
+2. Producción audiovisual
+- 2 jornadas de filmación por mes.
+- Filmación de proyectos, detalles, procesos y arquitectas.
+- Material para reels, stories, web, pauta o seguimiento comercial.
+
+3. Edición y piezas
+- 6 a 8 reels o videos cortos.
+- 6 a 10 piezas gráficas o fotográficas para feed.
+- 12 a 20 stories o secuencias.
+- 4 a 6 clips reutilizables para pauta o contenido futuro.
+
+4. Gestión del contenido
+- Organización o programación del contenido acordado.
+- Revisión de interacción general.
+- Ajustes de mensajes y contenidos.
+
+5. Pauta y métricas
+- Base simple para pauta digital.
+- Revisión básica de métricas.
+- Selección de piezas para anuncios.
+- Ajustes iniciales según resultados.
+
+6. Acompañamiento
+- 2 reuniones mensuales.
+- Coordinación por WhatsApp.
+- Revisión de próximos contenidos.
+- Ajustes estratégicos del mes.
+
+No incluir:
+- gestión de DMs,
+- community management 24/7,
+- LinkedIn,
+- Google Business,
+- SEO,
+- cambios ilimitados,
+- garantía de resultados.
+
+CAMBIO 6 — Entregables de etapa inicial
+
+Reemplazar toda la sección de entregables por estos entregables claros:
+
+Título:
+Lo que dejamos armado en la etapa inicial
+
+Texto:
+El primer mes tiene más carga de trabajo porque Macan todavía no tiene una base digital construida. En esta etapa dejamos lista la estructura desde donde después se puede producir, publicar y crecer.
+
+Entregables:
+
+1. Web portfolio completa
+Página web lista para presentar quiénes son, qué hacen, servicios, proyectos y contacto.
+
+2. Instagram optimizado
+Bio, nombre, link, destacados, portadas y criterios básicos para que el perfil se vea profesional.
+
+3. Servicios claros y bien explicados
+Una forma simple y atractiva de explicar qué ofrece Macan y cómo puede trabajar con un cliente.
+
+4. Proyectos convertidos en portfolio
+Trabajos organizados con nombre, imágenes, relato breve y criterio visual para web e Instagram.
+
+5. Línea visual inicial
+Criterios de colores, tipografías, estilo de placas, stories, reels y fotografías.
+
+6. Mensaje central de Macan
+Una forma clara de decir quiénes son, qué hacen y qué valor ofrecen.
+
+7. Canal de consultas ordenado
+Definición de WhatsApp, formulario o ambos para recibir consultas de forma clara.
+
+8. Mensajes comerciales base
+Textos iniciales para responder consultas, pedir información y llevar al potencial cliente al siguiente paso.
+
+9. Base simple para pauta digital
+Preparación inicial para poder activar anuncios en Meta Ads cuando decidan invertir.
+
+10. Sistema mensual de trabajo
+Circuito de planificación, producción, aprobación, publicación y revisión.
+
+No incluir:
+- manual de marca completo,
+- kit de fotografía,
+- LinkedIn,
+- Google Business,
+- SEO,
+- capacitación,
+- templates corporativos,
+- cambios ilimitados.
+
+CAMBIO 7 — Inversión
+
+Reemplazar toda la inversión actual por:
+
+Título:
+Inversión primera etapa
+
+Texto:
+La primera etapa contempla 3 meses de trabajo. El primer pago es mayor porque durante el primer mes no solo producimos contenido: construimos la base digital desde cero.
+
+Forma de pago:
+- USD 1.000 para iniciar el proyecto.
+- USD 600 al comenzar el segundo mes.
+- USD 600 al comenzar el tercer mes.
+
+Total primera etapa:
+USD 2.200
+
+Agregar aclaración:
+Luego de esta primera etapa, se puede continuar con acompañamiento mensual según las necesidades reales del estudio.
+
+CAMBIO 8 — Eliminar sección garantías
+
+Eliminar completamente la sección que habla de:
+- Garantía de resultados.
+- Cambios ilimitados.
+
+No reemplazarla por otra sección todavía.
+
+CAMBIO 9 — Cierre
+
+Mantener cierre premium, pero cambiar el texto por:
+
+“La arquitectura de Macan ya existe.
+Lo que vamos a construir ahora es la forma en que el mundo la descubre.”
+
+Bajada:
+Una propuesta privada para ordenar, diseñar y sostener la presencia digital inicial del estudio.
+
+CTA:
+Construir presencia digital
+
+IMPORTANTE:
+No inventes servicios nuevos.
+No agregues promesas comerciales.
+No agregues SEO, LinkedIn, Google Business, garantía, cambios ilimitados ni community management 24/7.
+Solo corregí contenido y estructura según estas indicaciones.
+Guardá los cambios en landing-macan.html.
